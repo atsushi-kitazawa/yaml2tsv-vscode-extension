@@ -1,0 +1,38 @@
+{
+  "name": "yaml2tsv",
+  "displayName": "YAML to TSV",
+  "description": "Convert YAML config files to key/value/comment TSV.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:yaml2tsv.convert",
+    "onLanguage:yaml"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "yaml2tsv.convert",
+        "title": "YAML: Convert to TSV"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "yaml2tsv.convert",
+          "when": "resourceExtname == .yml || resourceExtname == .yaml",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "yaml": "^2.4.3"
+  }
+}
